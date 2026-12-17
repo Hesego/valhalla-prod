@@ -15,7 +15,7 @@ LABEL org.opencontainers.image.title="rutas-valhalla" \
       org.opencontainers.image.description="Servidor de rutas de HesOne (Valhalla ${VALHALLA_VERSION}, mapa de Colombia de OpenStreetMap)" \
       org.opencontainers.image.vendor="Hesego Ingeniería S.A.S." \
       org.opencontainers.image.version="${VALHALLA_VERSION}" \
-      org.opencontainers.image.source="https://github.com/Hesego/valhalla-pruebas"
+      org.opencontainers.image.source="https://github.com/Hesego/valhalla-prod"
 
 # Valores por defecto; el stack de Portainer puede sobrescribirlos.
 ENV tile_urls=https://download.geofabrik.de/south-america/colombia-latest.osm.pbf \

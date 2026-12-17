@@ -15,9 +15,9 @@ S.A.S. integrada con Odoo, en tres endpoints:
 El paquete original lo entregó el proveedor. Hoy el servicio corre en una máquina suya con
 Docker Compose y Caddy. **El objetivo es moverlo a la infraestructura de Hesego.**
 
-- Repositorio: `https://github.com/Hesego/valhalla-pruebas` (rama `main`)
+- Repositorio: `https://github.com/Hesego/valhalla-prod` (rama `main`)
 - Copia local en Windows, dentro de OneDrive:
-  `C:\Users\emvaron\OneDrive - Hesego Ingeniería\Documentos\projects\paquete-valhalla-para-tic\02-paquete-para-tic`
+  `C:\Users\emvaron\OneDrive - Hesego Ingeniería\Documentos\projects\valhalla-prod`
 - Terminal: PowerShell. Usa comandos de PowerShell, no de bash, para todo lo que corra en local.
 
 ## Infraestructura destino
