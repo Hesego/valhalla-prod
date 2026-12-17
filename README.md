@@ -49,7 +49,7 @@ docs/file_hashes.txt          sha256 del pbf usado por el proveedor (5-sep-2026)
 | Variable | Obligatoria | Valor |
 |---|---|---|
 | `VALHALLA_BASIC_AUTH` | Sí | `usuario:hash-bcrypt` |
-| `VALHALLA_IMAGE` | No | Recomendado: `<namespace>/valhalla:3.5.1` (Docker Hub). Por defecto `ghcr.io/gis-ops/docker-valhalla/valhalla:3.5.1` |
+| `VALHALLA_IMAGE` | No | Recomendado: `<namespace>/valhalla-prod:3.5.1` (Docker Hub). Por defecto `ghcr.io/gis-ops/docker-valhalla/valhalla:3.5.1` |
 | `VALHALLA_FORCE_REBUILD` | No | `False` (por defecto). `True` solo para reconstruir el mapa |
 
 El hash se genera en la VM:
@@ -81,7 +81,7 @@ Colombia. La imagen oficial `ghcr.io/valhalla/valhalla-scripted` no sirve para e
 publica desde la 3.6.0 en adelante.
 
 El workflow `.github/workflows/docker-publish.yml` la construye y publica como
-`<namespace>/valhalla` con las etiquetas `3.5.1`, `latest` y `sha-<commit>`. Corre al hacer push
+`<namespace>/valhalla-prod` (la de pruebas, del repo `valhalla-pruebas`, es `<namespace>/valhalla`) con las etiquetas `3.5.1`, `latest` y `sha-<commit>`. Corre al hacer push
 a `main` cuando cambian el `Dockerfile` o el workflow, y a mano desde **Actions → Publicar
 imagen en Docker Hub → Run workflow**.
 

@@ -2,7 +2,8 @@
 # Requiere en Settings → Secrets and variables → Actions:
 #   Secrets:   DOCKERHUB_USERNAME, DOCKERHUB_TOKEN
 #   Variable:  DOCKERHUB_NAMESPACE (opcional; si falta se usa DOCKERHUB_USERNAME)
-# Publica ${DOCKERHUB_NAMESPACE}/valhalla con las etiquetas 3.5.1, latest y sha-<commit>.
+# Publica ${DOCKERHUB_NAMESPACE}/valhalla-prod (producción; el repo valhalla-pruebas publica
+# ${DOCKERHUB_NAMESPACE}/valhalla) con las etiquetas 3.5.1, latest y sha-<commit>.
 name: Publicar imagen en Docker Hub
 
 on:
@@ -39,7 +40,7 @@ jobs:
       - id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ${{ env.NAMESPACE }}/valhalla
+          images: ${{ env.NAMESPACE }}/valhalla-prod
           tags: |
             type=raw,value=${{ env.VALHALLA_VERSION }}
             type=raw,value=latest,enable={{is_default_branch}}

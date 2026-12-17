@@ -75,7 +75,7 @@ Tomadas del stack `facturacion`, que ya funciona:
 | `docker-compose.yml` | Stack de Swarm para Portainer (el que se despliega) |
 | `README.md` | Despliegue, variables, verificación y actualización del mapa |
 | `Dockerfile` | Imagen propia: capa delgada sobre `ghcr.io/gis-ops/docker-valhalla/valhalla:3.5.1` |
-| `.github/workflows/docker-publish.yml` | Publica `${DOCKERHUB_NAMESPACE}/valhalla` (`3.5.1`, `latest`, `sha-…`) |
+| `.github/workflows/docker-publish.yml` | Publica `${DOCKERHUB_NAMESPACE}/valhalla-prod` (`3.5.1`, `latest`, `sha-…`); pruebas usa `/valhalla` |
 | `scripts/verificar.sh` | Prueba `/status` y una matriz 2×2 en Cali |
 | `docs/montar.md` | Guía original del proveedor (Compose + Caddy) |
 | `docs/docker-compose.original.yml` | Compose original del proveedor (no apto para Swarm) |
@@ -97,7 +97,7 @@ restringido a `Host(rutas.devops.hesegoingenieria.com)` y a las tres rutas, con 
   `docker run --rm httpd:2.4-alpine htpasswd -nbB hesone 'LA-CLAVE'`.
   Se pega **tal cual, sin duplicar los `$`**: como viene de una variable, no se vuelve a
   interpretar. Si alguna vez se escribe directo en el YAML, ahí sí cada `$` va como `$$`.
-- `VALHALLA_IMAGE` (opcional): la imagen propia `<namespace>/valhalla:3.5.1`; por defecto, la
+- `VALHALLA_IMAGE` (opcional): la imagen propia de producción `<namespace>/valhalla-prod:3.5.1`; por defecto, la
   del proveedor (gis-ops).
 - `VALHALLA_FORCE_REBUILD` (opcional): `True` solo para reconstruir el mapa, y luego volver
   a `False`.
@@ -112,9 +112,9 @@ restringido a `Host(rutas.devops.hesegoingenieria.com)` y a las tres rutas, con 
 5. [x] Imagen propia en Docker Hub: un `Dockerfile` delgado
        (`FROM ghcr.io/gis-ops/docker-valhalla/valhalla:3.5.1` + labels + ENV por defecto) y
        `.github/workflows/docker-publish.yml` con secrets `DOCKERHUB_USERNAME` y
-       `DOCKERHUB_TOKEN`, publicando `${DOCKERHUB_NAMESPACE}/valhalla:3.5.1`.
+       `DOCKERHUB_TOKEN`, publicando `${DOCKERHUB_NAMESPACE}/valhalla-prod:3.5.1`.
        Mismo patrón que el workflow de facturación.
-6. [ ] Commit y push a `main`. **Pedir confirmación antes de hacer push.**
+6. [x] Commit y push a `main`. **Pedir confirmación antes de hacer push.**
 
 ## Verificaciones antes del despliegue (las hace el usuario en la VM)
 
