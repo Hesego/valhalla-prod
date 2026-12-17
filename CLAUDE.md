@@ -44,7 +44,9 @@ Tomadas del stack `facturacion`, que ya funciona:
       external: true
   ```
 - Los servicios se resuelven por nombre corto en `hesegonet`, así que cada stack les pone
-  un **prefijo** (facturación usa `fact-`). Aquí el prefijo es **`rutas-`**.
+  un **prefijo** (facturación usa `fact-`). Aquí el prefijo es **`rutas-prod-`**: el stack de pruebas (`valhalla`, repo `valhalla-pruebas`,
+  `rutas.devops.hesegoingenieria.com`) corre en el mismo Swarm con el prefijo `rutas-`, y no deben
+  compartir nombres de servicio, routers, middlewares ni volúmenes.
 - Todo va en `deploy:` con `mode: replicated`, `replicas: 1`,
   `placement.constraints: [node.role == manager]` y `resources.limits` (cpus y memory).
 - Traefik se configura con labels bajo `deploy.labels`:
@@ -86,10 +88,10 @@ Tomadas del stack `facturacion`, que ya funciona:
 ## Stack (`docker-compose.yml`)
 
 El contenido de `docker-compose.yml` es el acordado: no cambiarlo salvo que el usuario lo pida.
-Puntos clave: servicio `rutas-valhalla`, imagen `${VALHALLA_IMAGE:-ghcr.io/gis-ops/docker-valhalla/valhalla:3.5.1}`,
-volumen `rutas_valhalla_data` en `/custom_files`, límites 2 CPU / 3072M, router de Traefik
+Puntos clave: servicio `rutas-prod-valhalla`, imagen `${VALHALLA_IMAGE:-ghcr.io/gis-ops/docker-valhalla/valhalla:3.5.1}`,
+volumen `rutas_prod_valhalla_data` en `/custom_files`, límites 2 CPU / 3072M, router de Traefik
 restringido a `Host(rutas-prod.devops.hesegoingenieria.com)` y a las tres rutas, con el middleware
-`rutas-valhalla-auth` (basicauth desde `${VALHALLA_BASIC_AUTH}`).
+`rutas-prod-valhalla-auth` (basicauth desde `${VALHALLA_BASIC_AUTH}`).
 
 ### Variables de Portainer
 
@@ -130,9 +132,9 @@ restringido a `Host(rutas-prod.devops.hesegoingenieria.com)` y a las tres rutas,
 
 ## Despliegue y prueba
 
-1. Portainer → Stacks → Add stack → nombre `valhalla` → pegar el compose (o elegir Repository
+1. Portainer → Stacks → Add stack → nombre `valhalla-prod` → pegar el compose (o elegir Repository
    apuntando a este repo) → definir las variables → Deploy.
-2. Logs: Services → `valhalla_rutas-valhalla`. El primer arranque descarga 330 MB y construye
+2. Logs: Services → `valhalla-prod_rutas-prod-valhalla`. El primer arranque descarga 330 MB y construye
    los tiles en unos 12 minutos. Termina con "Routing tiles exist and no need to rebuild" o
    con el servidor escuchando en 8002.
 3. Prueba **desde el servidor de HesOne**, no desde la VM:

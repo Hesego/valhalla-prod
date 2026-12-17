@@ -7,13 +7,13 @@ version: "3.7"
 
 services:
 
-  rutas-valhalla:
+  rutas-prod-valhalla:
     image: ${VALHALLA_IMAGE:-ghcr.io/gis-ops/docker-valhalla/valhalla:3.5.1}
 
     volumes:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
-      - rutas_valhalla_data:/custom_files
+      - rutas_prod_valhalla_data:/custom_files
 
     networks:
       - hesegonet
@@ -43,20 +43,20 @@ services:
           memory: 3072M
       labels:
         - traefik.enable=true
-        - traefik.http.routers.rutas-valhalla.rule=Host(`rutas-prod.devops.hesegoingenieria.com`) && (Path(`/status`) || Path(`/route`) || Path(`/sources_to_targets`))
-        - traefik.http.services.rutas-valhalla.loadbalancer.server.port=8002
-        - traefik.http.routers.rutas-valhalla.service=rutas-valhalla
-        - traefik.http.routers.rutas-valhalla.tls.certresolver=letsencryptresolver
-        - traefik.http.routers.rutas-valhalla.entrypoints=websecure
-        - traefik.http.routers.rutas-valhalla.tls=true
-        - traefik.http.routers.rutas-valhalla.middlewares=rutas-valhalla-auth
-        - traefik.http.middlewares.rutas-valhalla-auth.basicauth.users=${VALHALLA_BASIC_AUTH}
+        - traefik.http.routers.rutas-prod-valhalla.rule=Host(`rutas-prod.devops.hesegoingenieria.com`) && (Path(`/status`) || Path(`/route`) || Path(`/sources_to_targets`))
+        - traefik.http.services.rutas-prod-valhalla.loadbalancer.server.port=8002
+        - traefik.http.routers.rutas-prod-valhalla.service=rutas-prod-valhalla
+        - traefik.http.routers.rutas-prod-valhalla.tls.certresolver=letsencryptresolver
+        - traefik.http.routers.rutas-prod-valhalla.entrypoints=websecure
+        - traefik.http.routers.rutas-prod-valhalla.tls=true
+        - traefik.http.routers.rutas-prod-valhalla.middlewares=rutas-prod-valhalla-auth
+        - traefik.http.middlewares.rutas-prod-valhalla-auth.basicauth.users=${VALHALLA_BASIC_AUTH}
         # Opcional, solo desde la IP de salida de HesOne (Traefik v3: ipallowlist · v2: ipwhitelist):
-        # - traefik.http.middlewares.rutas-valhalla-ip.ipallowlist.sourcerange=IP.DE.HESONE/32
+        # - traefik.http.middlewares.rutas-prod-valhalla-ip.ipallowlist.sourcerange=IP.DE.HESONE/32
 
 volumes:
-  rutas_valhalla_data:
-    name: rutas_valhalla_data
+  rutas_prod_valhalla_data:
+    name: rutas_prod_valhalla_data
 
 networks:
   hesegonet:

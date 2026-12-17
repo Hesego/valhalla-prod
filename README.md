@@ -29,7 +29,7 @@ docs/file_hashes.txt          sha256 del pbf usado por el proveedor (5-sep-2026)
 
 ## Antes de desplegar (en la VM)
 
-- `docker node ls`: confirmar el nodo manager donde quedará el volumen `rutas_valhalla_data`.
+- `docker node ls`: confirmar el nodo manager donde quedará el volumen `rutas_prod_valhalla_data`.
 - `free -h` y `df -h`: unos **3 GB de RAM libres** para construir el mapa y unos **3 GB de disco**.
 - Que `rutas-prod.devops.hesegoingenieria.com` resuelva a la VM.
 - Que la imagen propia ya esté publicada en Docker Hub (ver «Imagen en Docker Hub»).
@@ -37,10 +37,10 @@ docs/file_hashes.txt          sha256 del pbf usado por el proveedor (5-sep-2026)
 
 ## Despliegue en Portainer
 
-1. **Stacks → Add stack**, nombre `valhalla`.
+1. **Stacks → Add stack**, nombre `valhalla-prod` (el stack `valhalla` es el de pruebas).
 2. Pegar `docker-compose.yml` (o elegir **Repository** apuntando a este repo, rama `main`).
 3. Definir las variables (ver abajo) y pulsar **Deploy the stack**.
-4. Seguir los logs en **Services → `valhalla_rutas-valhalla`**. El primer arranque descarga unos
+4. Seguir los logs en **Services → `valhalla-prod_rutas-prod-valhalla`**. El primer arranque descarga unos
    330 MB y construye los tiles en unos 12 minutos. Termina cuando el servidor queda escuchando
    en el 8002 (en arranques siguientes: `Routing tiles exist and no need to rebuild`).
 
@@ -66,11 +66,11 @@ Nunca guardar la clave, el hash ni tokens en este repositorio.
 ### Filtro por IP (opcional)
 
 Para aceptar solo la IP de salida de HesOne, descomentar en `docker-compose.yml` la línea del
-middleware `rutas-valhalla-ip` (en Traefik v2 el middleware se llama `ipwhitelist`, en v3
+middleware `rutas-prod-valhalla-ip` (en Traefik v2 el middleware se llama `ipwhitelist`, en v3
 `ipallowlist`) y añadirlo al router:
 
 ```
-traefik.http.routers.rutas-valhalla.middlewares=rutas-valhalla-ip,rutas-valhalla-auth
+traefik.http.routers.rutas-prod-valhalla.middlewares=rutas-prod-valhalla-ip,rutas-prod-valhalla-auth
 ```
 
 ## Imagen en Docker Hub
@@ -111,7 +111,7 @@ ruta debe responder `404`.
 
 Geofabrik publica un mapa nuevo cada día; con actualizarlo cada tres meses basta.
 
-1. En Portainer, editar el stack `valhalla` y poner `VALHALLA_FORCE_REBUILD=True` → **Update the stack**.
+1. En Portainer, editar el stack `valhalla-prod` y poner `VALHALLA_FORCE_REBUILD=True` → **Update the stack**.
 2. Seguir los logs hasta que termine la construcción (unos 12 minutos; el servicio no responde
    mientras tanto).
 3. Volver a `VALHALLA_FORCE_REBUILD=False` y **Update the stack**. Si se queda en `True`, el
