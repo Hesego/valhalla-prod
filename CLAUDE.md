@@ -88,7 +88,7 @@ Tomadas del stack `facturacion`, que ya funciona:
 El contenido de `docker-compose.yml` es el acordado: no cambiarlo salvo que el usuario lo pida.
 Puntos clave: servicio `rutas-valhalla`, imagen `${VALHALLA_IMAGE:-ghcr.io/gis-ops/docker-valhalla/valhalla:3.5.1}`,
 volumen `rutas_valhalla_data` en `/custom_files`, límites 2 CPU / 3072M, router de Traefik
-restringido a `Host(rutas.devops.hesegoingenieria.com)` y a las tres rutas, con el middleware
+restringido a `Host(rutas-prod.devops.hesegoingenieria.com)` y a las tres rutas, con el middleware
 `rutas-valhalla-auth` (basicauth desde `${VALHALLA_BASIC_AUTH}`).
 
 ### Variables de Portainer
@@ -120,7 +120,7 @@ restringido a `Host(rutas.devops.hesegoingenieria.com)` y a las tres rutas, con 
 
 - `docker node ls`: confirmar que es un solo nodo manager (o en cuál quedará el volumen).
 - `free -h` y `df -h`: unos 3 GB de RAM libres para construir el mapa y unos 3 GB de disco.
-- Que el DNS de `rutas.devops.hesegoingenieria.com` resuelva a la VM (¿hay comodín `*.devops`?).
+- Que el DNS de `rutas-prod.devops.hesegoingenieria.com` resuelva a la VM (¿hay comodín `*.devops`?).
 - Comprobado el 11-dic-2026: `ghcr.io/valhalla/valhalla-scripted` **no tiene** la etiqueta
   `3.5.1` (publica desde la 3.6.0 hasta la 3.9.3). Por eso la base es
   `ghcr.io/gis-ops/docker-valhalla/valhalla:3.5.1`, la que usaba el proveedor.
@@ -136,7 +136,7 @@ restringido a `Host(rutas.devops.hesegoingenieria.com)` y a las tres rutas, con 
    los tiles en unos 12 minutos. Termina con "Routing tiles exist and no need to rebuild" o
    con el servidor escuchando en 8002.
 3. Prueba **desde el servidor de HesOne**, no desde la VM:
-   `URL=https://rutas.devops.hesegoingenieria.com USUARIO=hesone CLAVE=... ./scripts/verificar.sh`
+   `URL=https://rutas-prod.devops.hesegoingenieria.com USUARIO=hesone CLAVE=... ./scripts/verificar.sh`
    Debe devolver `3.5.1` y una matriz 2×2.
 
 ## Datos útiles

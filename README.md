@@ -31,7 +31,7 @@ docs/file_hashes.txt          sha256 del pbf usado por el proveedor (5-sep-2026)
 
 - `docker node ls`: confirmar el nodo manager donde quedará el volumen `rutas_valhalla_data`.
 - `free -h` y `df -h`: unos **3 GB de RAM libres** para construir el mapa y unos **3 GB de disco**.
-- Que `rutas.devops.hesegoingenieria.com` resuelva a la VM.
+- Que `rutas-prod.devops.hesegoingenieria.com` resuelva a la VM.
 - Que la imagen propia ya esté publicada en Docker Hub (ver «Imagen en Docker Hub»).
 - Versión de Traefik (v2 o v3), si se va a usar el filtro por IP.
 
@@ -100,7 +100,7 @@ Docker Hub en Portainer (**Registries**) antes de desplegar.
 Desde el servidor de HesOne (no desde la VM), para probar el camino completo:
 
 ```sh
-URL=https://rutas.devops.hesegoingenieria.com USUARIO=hesone CLAVE='...' ./scripts/verificar.sh
+URL=https://rutas-prod.devops.hesegoingenieria.com USUARIO=hesone CLAVE='...' ./scripts/verificar.sh
 ```
 
 Debe mostrar `3.5.1` en `/status` y una matriz 2×2 con tiempos y distancias.
